@@ -1,0 +1,410 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        #welcomeBanner {
+            background-color: blue;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            text-align: center;
+        }
+
+        .event-img {
+            width: 200px;
+            height: 150px;
+            border: 3px solid black;
+            transition: 0.3s;
+        }
+
+        form {
+            width: 60%;
+            margin: auto;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #feeDisplay {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <!-- Main -->
+    <section id="home">
+
+        <div id="welcomeBanner">
+            Welcome to the Community Event Portal
+        </div>
+
+        <p class="highlight">
+            Register now for exciting community activities!
+        </p>
+
+        <p>
+            Special Offer:
+            <span style="color:red; font-weight:bold;">
+                Free entry for first 50 registrations!
+            </span>
+        </p>
+
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+
+        <h2>Community Event Gallery</h2>
+
+        <table border="1">
+            <tr>
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Music Event"
+                         title="Music Event"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Music Festival</p>
+                </td>
+
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Food Event"
+                         title="Food Event"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Food Carnival</p>
+                </td>
+
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Sports Event"
+                         title="Sports Event"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Sports Meet</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Art Event"
+                         title="Art Event"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Art Exhibition</p>
+                </td>
+
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Dance Event"
+                         title="Dance Event"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Dance Show</p>
+                </td>
+
+                <td>
+                    <img src="https://via.placeholder.com/200"
+                         alt="Book Fair"
+                         title="Book Fair"
+                         class="event-img"
+                         ondblclick="enlargeImage(this)">
+                    <p>Book Fair</p>
+                </td>
+            </tr>
+        </table>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Event Registration</h2>
+
+        <form id="eventForm">
+
+            <label>Name:</label>
+            <input type="text"
+                   placeholder="Enter your name"
+                   required
+                   autofocus>
+
+            <label>Email:</label>
+            <input type="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Phone Number:</label>
+            <input type="text"
+                   id="phone"
+                   placeholder="Enter phone number"
+                   onblur="validatePhone()">
+
+            <label>Event Date:</label>
+            <input type="date" required>
+
+            <label>Event Type:</label>
+            <select id="eventType" onchange="showFee()">
+                <option value="">Select Event</option>
+                <option value="100">Music Festival</option>
+                <option value="150">Food Carnival</option>
+                <option value="200">Sports Meet</option>
+            </select>
+
+            <p id="feeDisplay"></p>
+
+            <label>Feedback:</label>
+            <textarea id="feedback"
+                      placeholder="Enter feedback"
+                      onkeyup="countCharacters()"></textarea>
+
+            <p>Character Count: <span id="charCount">0</span></p>
+
+            <label>Message:</label>
+            <textarea placeholder="Enter your message"></textarea>
+
+            <button type="submit" onclick="showConfirmation()">
+                Register
+            </button>
+
+            <output id="outputMessage"></output>
+
+        </form>
+
+    </section>
+
+    <!-- Video Section -->
+    <section>
+
+        <h2>Event Promo Video</h2>
+
+        <video width="400" controls oncanplay="videoReady()">
+            <source src="sample.mp4" type="video/mp4">
+        </video>
+
+        <p id="videoMessage"></p>
+
+    </section>
+
+    <!-- Geolocation Section -->
+    <section>
+
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+
+        <p id="location"></p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Local Community Event Portal</p>
+    </footer>
+
+    <button onclick="clearPreferences()">
+        Clear Preferences
+    </button>
+
+    <script>
+
+        function validatePhone() {
+            let phone = document.getElementById("phone").value;
+
+            if (phone.length != 10 || isNaN(phone)) {
+                alert("Enter a valid 10-digit phone number");
+            }
+        }
+
+        function showFee() {
+            let fee = document.getElementById("eventType").value;
+
+            document.getElementById("feeDisplay").innerHTML =
+                "Event Fee: ₹" + fee;
+
+            localStorage.setItem("preferredEvent", fee);
+        }
+
+        function showConfirmation() {
+            document.getElementById("outputMessage").value =
+                "Registration submitted successfully!";
+        }
+
+        function enlargeImage(img) {
+            img.style.width = "300px";
+            img.style.height = "250px";
+        }
+
+        function countCharacters() {
+            let text = document.getElementById("feedback").value;
+
+            document.getElementById("charCount").innerHTML =
+                text.length;
+        }
+
+        function videoReady() {
+            document.getElementById("videoMessage").innerHTML =
+                "Video ready to play";
+        }
+
+        window.onbeforeunload = function () {
+            return "Form is not submitted. Are you sure?";
+        };
+
+        window.onload = function () {
+
+            let saved =
+                localStorage.getItem("preferredEvent");
+
+            if (saved) {
+                document.getElementById("eventType").value = saved;
+                showFee();
+            }
+        };
+
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+            alert("Preferences cleared");
+        }
+
+        function findLocation() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+                    showPosition,
+                    showError,
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 5000
+                    }
+                );
+
+            } else {
+                alert("Geolocation not supported");
+            }
+        }
+
+        function showPosition(position) {
+
+            document.getElementById("location").innerHTML =
+                "Latitude: " + position.coords.latitude +
+                "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function showError(error) {
+
+            switch(error.code) {
+
+                case error.PERMISSION_DENIED:
+                    alert("Permission denied");
+                    break;
+
+                case error.TIMEOUT:
+                    alert("Request timeout");
+                    break;
+
+                default:
+                    alert("Location error");
+            }
+        }
+
+        console.log("Portal Loaded Successfully");
+
+    </script>
+
+</body>
+</html>
+```<div id="loading" style="display:none;">
+    Loading...
+</div>
+
+<select id="categoryFilter" onchange="filterCategory()">
+    <option>Music</option>
+    <option>Food</option>
+</select>
+
+<div id="eventContainer"></div>
+
+<form id="registrationForm" onsubmit="handleForm(event)">
+    <input type="text" name="name" placeholder="Name">
+    <input type="email" name="email" placeholder="Email">
+
+    <select name="event">
+        <option>Music Festival</option>
+        <option>Food Carnival</option>
+    </select>
+
+    <button type="submit" id="registerBtn">
+        Register
+    </button>
+
+    <p id="error"></p>
+</form>
